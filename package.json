@@ -1,0 +1,46 @@
+{
+  "name": "printers",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "concurrently -k -n app,manifest,tailwind -c blue,magenta,cyan \"npm:dev:server\" \"npm:manifest:watch\" \"npm:tailwind:watch\"",
+    "dev:server": "node --watch --import dotenv/config --import tsx src/index.ts",
+    "dev:watch": "npm run dev",
+    "build": "tsc --noEmit",
+    "tailwind:build": "tailwindcss -i ./src/client/app.css -o ./src/client/styles.css",
+    "tailwind:watch": "tailwindcss -i ./src/client/app.css -o ./src/client/styles.css --watch",
+    "manifest:generate": "hono-fsr -r ./src/routes -o ./.hono-fsr/manifest.ts",
+    "manifest:watch": "hono-fsr -r ./src/routes -o ./.hono-fsr/manifest.ts -w",
+    "drizzle:generate": "node --import dotenv/config ./node_modules/drizzle-kit/bin.cjs generate",
+    "drizzle:migrate": "node --import dotenv/config ./node_modules/drizzle-kit/bin.cjs migrate",
+    "db:seed": "node --import dotenv/config --import tsx src/db/seed.ts",
+    "postinstall": "patch-package"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^2.0.4",
+    "@imacrayon/alpine-ajax": "^0.12.7",
+    "alpinejs": "^3.15.12",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.12.23",
+    "hono-fsr": "^1.2.1",
+    "postgres": "^3.4.9",
+    "resend": "^6.12.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.0",
+    "@types/node": "^25.9.1",
+    "concurrently": "^10.0.3",
+    "daisyui": "^5.5.20",
+    "drizzle-kit": "^0.31.10",
+    "patch-package": "^8.0.1",
+    "tailwindcss": "^4.3.0",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3"
+  }
+}

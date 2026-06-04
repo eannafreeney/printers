@@ -1,0 +1,1 @@
+ALTER TABLE "quotes" ADD COLUMN "attachment_url" text;

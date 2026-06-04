@@ -1,0 +1,50 @@
+/* Penguin UI "modern" style tokens applied globally. */
+:root {
+  color-scheme: light dark;
+}
+
+@layer base {
+  [data-theme="modern"] {
+    --color-surface: #ffffff;
+    --color-surface-alt: #f8fafc;
+    --color-on-surface: #334155;
+    --color-on-surface-strong: #0f172a;
+    --color-primary: #3b82f6;
+    --color-on-primary: #ffffff;
+    --color-secondary: #6366f1;
+    --color-on-secondary: #ffffff;
+    --color-outline: #cbd5e1;
+    --color-outline-strong: #94a3b8;
+
+    --color-surface-dark: #0b1220;
+    --color-surface-dark-alt: #111a2f;
+    --color-on-surface-dark: #cbd5e1;
+    --color-on-surface-dark-strong: #f8fafc;
+    --color-primary-dark: #60a5fa;
+    --color-on-primary-dark: #0b1220;
+    --color-secondary-dark: #818cf8;
+    --color-on-secondary-dark: #0b1220;
+    --color-outline-dark: #334155;
+    --color-outline-dark-strong: #475569;
+  }
+}
+
+html[data-theme="modern"] body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="modern"] body {
+    background: var(--color-surface-dark);
+    color: var(--color-on-surface-dark);
+  }
+}
+
+html[data-theme="modern"] main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
